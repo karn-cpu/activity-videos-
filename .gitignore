@@ -1,0 +1,9 @@
+# HyperFrames local state and caches
+.hyperframes/
+.thumbnails/
+.transcode-cache/
+.waveform-cache/
+renders/
+output/
+node_modules/
+.env*
