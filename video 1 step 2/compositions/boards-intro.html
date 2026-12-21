@@ -1,0 +1,90 @@
+<template id="boards-intro-template">
+  <div id="root" data-composition-id="boards-intro" data-width="1080" data-height="1920" data-start="0" data-duration="9.21">
+    <svg width="0" height="0" style="position:absolute">
+      <defs>
+        <filter id="boards-intro-chalk" x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="7" result="n"/>
+          <feColorMatrix in="n" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -1.5 1.45" result="grain"/>
+          <feComposite in="SourceGraphic" in2="grain" operator="in" result="grainy"/>
+          <feTurbulence type="fractalNoise" baseFrequency="0.05" numOctaves="2" seed="3" result="w"/>
+          <feDisplacementMap in="grainy" in2="w" scale="2.4" xChannelSelector="R" yChannelSelector="G" result="rough"/>
+          <feGaussianBlur in="rough" stdDeviation="0.35"/>
+        </filter>
+      </defs>
+    </svg>
+    <img id="boards-intro-board" class="board" src="assets/board_clean_hindi.png" alt="">
+    <div id="boards-intro-dust" class="dust"></div>
+    <div class="area">
+      <div id="b1" class="grp" style="font-size:54px">
+        <div class="ln"><span id="b1w0" class="w">तो</span> <span id="b1w1" class="w">चलो</span></div>
+        <div class="ln"><span id="b1w2" class="w">शुरू</span> <span id="b1w3" class="w">करते</span> <span id="b1w4" class="w">हैं।</span></div>
+      </div>
+      <div id="b2" class="grp" style="font-size:54px">
+        <div class="ln"><span id="b2w0" class="w">आप</span> <span id="b2w1" class="w">अपने</span> <span id="b2w2" class="w">पुराने</span></div>
+        <div class="ln"><span id="b2w3" class="w"><b>poster</b></span> <span id="b2w4" class="w">को</span> <span id="b2w5" class="w">भी</span></div>
+        <div class="ln"><span id="b2w6" class="w">अलग-अलग</span></div>
+        <div class="ln"><span id="b2w7" class="w"><b>styles</b></span> <span id="b2w8" class="w">में</span></div>
+        <div class="ln"><span id="b2w9" class="w"><b>change</b></span> <span id="b2w10" class="w">कर</span></div>
+        <div class="ln"><span id="b2w11" class="w">सकते</span> <span id="b2w12" class="w">हो।</span></div>
+      </div>
+      <div id="b3" class="grp" style="font-size:54px">
+        <div class="ln"><span id="b3w0" class="w">फ़िलहाल,</span> <span id="b3w1" class="w">हम</span> <span id="b3w2" class="w">एक</span></div>
+        <div class="ln"><span id="b3w3" class="w"><b>new</b></span> <span id="b3w4" class="w"><b>chat</b></span></div>
+        <div class="ln"><span id="b3w5" class="w"><b>open</b></span> <span id="b3w6" class="w">कर</span> <span id="b3w7" class="w">लेते</span> <span id="b3w8" class="w">हैं।</span></div>
+      </div>
+    </div>
+  </div>
+  <style>
+    @font-face { font-family: "Kalam"; font-weight: 400; src: url("assets/fonts/kalam-400-devanagari.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+    @font-face { font-family: "Kalam"; font-weight: 400; src: url("assets/fonts/kalam-400-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+    @font-face { font-family: "Kalam"; font-weight: 700; src: url("assets/fonts/kalam-700-devanagari.woff2") format("woff2"); unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20A8, U+20B9, U+25CC, U+A830-A839, U+A8E0-A8FF; }
+    @font-face { font-family: "Kalam"; font-weight: 700; src: url("assets/fonts/kalam-700-latin.woff2") format("woff2"); unicode-range: U+0000-00FF, U+2000-206F; }
+    #root { position: absolute; inset: 0; overflow: hidden; background: #0f2f6b; }
+    .board { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 900px; }
+    .dust { position: absolute; left: 262px; top: 330px; width: 562px; height: 912px;
+      background: radial-gradient(ellipse 60% 22% at 40% 30%, rgba(255,255,255,0.035), transparent 70%),
+                  radial-gradient(ellipse 50% 18% at 62% 68%, rgba(255,255,255,0.03), transparent 70%); }
+    .area { position: absolute; left: 289px; top: 362px; width: 520px; height: 856px; filter: url(#boards-intro-chalk); }
+    .grp { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+      font-family: "Kalam", sans-serif; font-weight: 400; line-height: 1.32; color: #f3f2ea; text-align: center;
+      text-shadow: 0 0 2px rgba(255,255,255,0.35), 0 0 10px rgba(255,255,255,0.08); }
+    .ln { white-space: nowrap; }
+    .w { display: inline-block; }
+    .w b { font-weight: 700; color: #ffffff; }
+  </style>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#boards-intro-board", {scale:1.035}, {scale:1, duration:0.6, ease:"power2.out"}, 0);
+    tl.fromTo("#b1w0", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 0.1);
+    tl.fromTo("#b1w1", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 0.23);
+    tl.fromTo("#b1w2", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.186, ease:"none"}, 0.393);
+    tl.fromTo("#b1w3", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.186, ease:"none"}, 0.589);
+    tl.fromTo("#b1w4", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.186, ease:"none"}, 0.784);
+    tl.to("#b1", {opacity:0, filter:"blur(6px)", y:-6, duration:0.24, ease:"power1.in"}, 1.82);
+    tl.fromTo("#b2w0", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 2.21);
+    tl.fromTo("#b2w1", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.211, ease:"none"}, 2.358);
+    tl.fromTo("#b2w2", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.282, ease:"none"}, 2.581);
+    tl.fromTo("#b2w3", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.282, ease:"none"}, 2.878);
+    tl.fromTo("#b2w4", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 3.174);
+    tl.fromTo("#b2w5", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 3.323);
+    tl.fromTo("#b2w6", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.317, ease:"none"}, 3.471);
+    tl.fromTo("#b2w7", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.282, ease:"none"}, 3.805);
+    tl.fromTo("#b2w8", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 4.102);
+    tl.fromTo("#b2w9", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.282, ease:"none"}, 4.287);
+    tl.fromTo("#b2w10", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 4.584);
+    tl.fromTo("#b2w11", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.211, ease:"none"}, 4.732);
+    tl.fromTo("#b2w12", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 4.955);
+    tl.to("#b2", {opacity:0, filter:"blur(6px)", y:-6, duration:0.24, ease:"power1.in"}, 5.69);
+    tl.fromTo("#b3w0", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.425, ease:"none"}, 6.1);
+    tl.fromTo("#b3w1", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 6.547);
+    tl.fromTo("#b3w2", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 6.726);
+    tl.fromTo("#b3w3", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.212, ease:"none"}, 6.905);
+    tl.fromTo("#b3w4", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.255, ease:"none"}, 7.128);
+    tl.fromTo("#b3w5", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.255, ease:"none"}, 7.396);
+    tl.fromTo("#b3w6", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.18, ease:"none"}, 7.665);
+    tl.fromTo("#b3w7", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.255, ease:"none"}, 7.844);
+    tl.fromTo("#b3w8", {clipPath:"inset(-20% 100% -20% 0%)", opacity:0.55}, {clipPath:"inset(-20% -4% -20% 0%)", opacity:1, duration:0.255, ease:"none"}, 8.112);
+    window.__timelines["boards-intro"] = tl;
+  </script>
+</template>

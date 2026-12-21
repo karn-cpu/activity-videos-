@@ -1,0 +1,30 @@
+<template id="phone1-template">
+  <div id="root" data-composition-id="phone1" data-width="1080" data-height="1920" data-start="0" data-duration="4.64">
+    <div id="phone1-scale" class="scale">
+      <div id="phone1-phone" class="phone" data-layout-allow-overflow>
+        <div class="screen">
+          <video id="phone1-vid" class="clip" src="assets/source-hindi.mp4" muted playsinline data-start="0" data-duration="4.64" data-media-start="0" data-track-index="0"></video>
+        </div>
+      </div>
+    </div>
+  </div>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    /* Size 2 mobile frame (same as ai-news-size-2): smartphone look, scaled 1.13x */
+    .scale { position: absolute; inset: 0; transform: scale(1.13); transform-origin: 540px 960px; }
+    .phone { position: absolute; left: 162.1px; top: 176px; width: 755.8px; height: 1568px; border-radius: 66px;
+      background: linear-gradient(150deg, #3a3f4b 0%, #16181e 35%, #0b0c10 70%, #2a2e37 100%);
+      box-shadow: 0 0 0 2px #4b515e, 0 0 0 4px #121418, 0 40px 100px rgba(0, 8, 30, 0.6); }
+    .phone::before { content: ""; position: absolute; right: -7px; top: 300px; width: 5px; height: 120px; border-radius: 3px; background: linear-gradient(90deg, #2a2e37, #4b515e); }
+    .phone::after { content: ""; position: absolute; left: -7px; top: 240px; width: 5px; height: 190px; border-radius: 3px; background: linear-gradient(270deg, #2a2e37, #4b515e); }
+    .screen { position: absolute; left: 14px; top: 14px; width: 727.8px; height: 1540px; border-radius: 52px; overflow: hidden; background: #000; }
+    .screen video { position: absolute; left: -136.4px; top: -119.9px; width: 1002.0px; height: 1781.2px; }
+  </style>
+  <script>
+    window.__timelines = window.__timelines || {};
+    const tl = gsap.timeline({ paused: true });
+    
+    tl.set({}, {}, 4.64);
+    window.__timelines["phone1"] = tl;
+  </script>
+</template>

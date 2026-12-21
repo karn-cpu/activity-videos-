@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1080, height=1920">
+    <title>video 1 step 2</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.14.2/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #0f2f6b; }
+      #src { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+    </style>
+  </head>
+  <body>
+    <div data-hf-id="hf-4a4r" id="root" data-composition-id="main" data-start="0" data-duration="155.53" data-width="1080" data-height="1920">
+      <!-- flat navy background, same colour as the original video -->
+      <div data-hf-id="hf-fwvh" id="bg" style="position:absolute;inset:0;background:#0b3365;z-index:0"></div>
+      <!-- original spotlight dim on the background (21.7s, 38.6s, 56.6s) -->
+      <div data-hf-id="hf-7pji" id="bg-dim" style="position:absolute;inset:0;background:#000;opacity:0;z-index:1"></div>
+      <!-- original video, only where no phone frame or board covers it (light beam + Activity card) -->
+      <video data-hf-id="hf-71qm" id="src" class="clip" src="assets/source-hindi.mp4" muted playsinline data-start="4.64" data-duration="6.87" data-media-start="4.64" data-track-index="0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1"></video>
+      <!-- original voice, with its built-in double click sounds removed -->
+      <audio data-hf-id="hf-v2eo" id="voice" class="clip" src="assets/voice-hindi-clean.m4a" data-start="0" data-duration="155.53" data-track-index="9" data-volume="1"></audio>
+      <!-- Size 2 mobile frame around the screen recording -->
+      <div data-hf-id="hf-9cob" id="phone1" data-composition-id="phone1" data-composition-src="compositions/phone1.html" data-start="0" data-duration="4.64" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div data-hf-id="hf-ohxh" id="phone2" data-composition-id="phone2" data-composition-src="compositions/phone2.html" data-start="20.72" data-duration="102.3" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <!-- hand + tap ripple, mapped onto the phone screen -->
+      <div data-hf-id="hf-ykbv" id="taps-map" style="position:absolute;inset:0;z-index:3;transform-origin:0 0;transform:matrix(1.04834,0,0,1.04834,-25.34,-45.59)">
+        <div data-hf-id="hf-8j9p" id="taps" data-composition-id="taps" data-composition-src="compositions/taps.html" data-start="0" data-duration="155.53" data-track-index="2" data-track-kind="graphics" data-width="1080" data-height="1920"></div>
+      </div>
+      <!-- blackboards redrawn with chalk-written text -->
+      <div data-hf-id="hf-ugou" id="boards-intro" data-composition-id="boards-intro" data-composition-src="compositions/boards-intro.html" data-start="11.51" data-duration="9.21" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div data-hf-id="hf-p8we" id="boards-outro" data-composition-id="boards-outro" data-composition-src="compositions/boards-outro.html" data-start="123.02" data-duration="32.51" data-track-index="1" data-track-kind="graphics" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <!-- background music: "Lucky Acoustic" by Jesse Keller (CC BY) -->
+      <audio data-hf-id="hf-jp4w" id="bgm" class="clip" src="assets/music/lucky_acoustic.mp3" data-start="0" data-duration="155.53" data-track-index="3" data-volume="0.089125" data-fade-in="1.5" data-fade-out="3" data-audio-group="music"></audio>
+      <!-- light beam + Activity card -->
+      <audio data-hf-id="hf-8rah" id="whoosh-02" class="clip" src="assets/sfx/whoosh.mp3" data-start="4.62" data-duration="0.574" data-track-index="4" data-volume="0.38" data-audio-group="sfx"></audio>
+      <!-- board in -->
+      <audio data-hf-id="hf-i6vo" id="whoosh-03" class="clip" src="assets/sfx/whoosh.mp3" data-start="11.42" data-duration="0.574" data-track-index="4" data-volume="0.38" data-audio-group="sfx"></audio>
+      <!-- back to phone -->
+      <audio data-hf-id="hf-ibmg" id="whoosh-04" class="clip" src="assets/sfx/whoosh.mp3" data-start="20.65" data-duration="0.574" data-track-index="4" data-volume="0.38" data-audio-group="sfx"></audio>
+      <!-- sidebar opens -->
+      <audio data-hf-id="hf-f0oq" id="whoosh-05" class="clip" src="assets/sfx/whoosh.mp3" data-start="24.15" data-duration="0.574" data-track-index="4" data-volume="0.38" data-audio-group="sfx"></audio>
+      <!-- board in -->
+      <audio data-hf-id="hf-zbbi" id="whoosh-06" class="clip" src="assets/sfx/whoosh.mp3" data-start="122.95" data-duration="0.574" data-track-index="4" data-volume="0.38" data-audio-group="sfx"></audio>
+      <!-- styles appear -->
+      <audio data-hf-id="hf-dg1q" id="whoosh-07" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="44.35" data-duration="0.574" data-track-index="4" data-volume="0.22" data-audio-group="sfx"></audio>
+      <!-- poster -->
+      <audio data-hf-id="hf-gjj4" id="sparkle-08" class="clip" src="assets/sfx/sparkle.mp3" data-start="2.88" data-duration="1.8" data-track-index="5" data-volume="0.4" data-audio-group="sfx"></audio>
+      <!-- realistic poster ready -->
+      <audio data-hf-id="hf-9djw" id="sparkle-09" class="clip" src="assets/sfx/sparkle.mp3" data-start="68.05" data-duration="1.8" data-track-index="5" data-volume="0.4" data-audio-group="sfx"></audio>
+      <!-- cartoon poster ready -->
+      <audio data-hf-id="hf-iu5w" id="sparkle-10" class="clip" src="assets/sfx/sparkle.mp3" data-start="86.90" data-duration="1.8" data-track-index="5" data-volume="0.4" data-audio-group="sfx"></audio>
+      <!-- sketch poster ready -->
+      <audio data-hf-id="hf-rkxu" id="sparkle-11" class="clip" src="assets/sfx/sparkle.mp3" data-start="112.73" data-duration="1.8" data-track-index="5" data-volume="0.4" data-audio-group="sfx"></audio>
+      <!-- typing prompt 1 -->
+      <audio data-hf-id="hf-93p4" id="type-22" class="clip" src="assets/sfx/typing.mp3" data-start="32.40" data-duration="1.5" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- typing prompt 1 -->
+      <audio data-hf-id="hf-scfh" id="type-23" class="clip" src="assets/sfx/typing.mp3" data-start="33.90" data-duration="1.5" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- typing prompt 1 -->
+      <audio data-hf-id="hf-8c3h" id="type-24" class="clip" src="assets/sfx/typing.mp3" data-start="35.40" data-duration="1.5" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- typing prompt 1 -->
+      <audio data-hf-id="hf-te2p" id="type-25" class="clip" src="assets/sfx/typing.mp3" data-start="36.90" data-duration="1.4" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- typing cartoon prompt -->
+      <audio data-hf-id="hf-jdi9" id="type-26" class="clip" src="assets/sfx/typing.mp3" data-start="77.00" data-duration="1.5" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- typing cartoon prompt -->
+      <audio data-hf-id="hf-ge2i" id="type-27" class="clip" src="assets/sfx/typing.mp3" data-start="78.50" data-duration="1.5" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- typing cartoon prompt -->
+      <audio data-hf-id="hf-nfi9" id="type-28" class="clip" src="assets/sfx/typing.mp3" data-start="80.00" data-duration="1.5" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- typing cartoon prompt -->
+      <audio data-hf-id="hf-51ez" id="type-29" class="clip" src="assets/sfx/typing.mp3" data-start="81.50" data-duration="0.9" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- typing sketch prompt -->
+      <audio data-hf-id="hf-3m5y" id="type-30" class="clip" src="assets/sfx/typing.mp3" data-start="102.10" data-duration="1.5" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- typing sketch prompt -->
+      <audio data-hf-id="hf-tm4t" id="type-31" class="clip" src="assets/sfx/typing.mp3" data-start="103.60" data-duration="1.5" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- typing sketch prompt -->
+      <audio data-hf-id="hf-idvy" id="type-32" class="clip" src="assets/sfx/typing.mp3" data-start="105.10" data-duration="0.5" data-track-index="7" data-volume="0.22" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- chalk: chalo shuru -->
+      <audio data-hf-id="hf-rwtn" id="chalk-33" class="clip" src="assets/sfx/chalk-write-b.mp3" data-start="11.65" data-duration="1.05" data-track-index="8" data-volume="0.2" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- chalk: purane poster -->
+      <audio data-hf-id="hf-7imj" id="chalk-34" class="clip" src="assets/sfx/chalk-write-b.mp3" data-start="13.62" data-duration="3.18" data-track-index="8" data-volume="0.2" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- chalk: new chat -->
+      <audio data-hf-id="hf-64h6" id="chalk-35" class="clip" src="assets/sfx/chalk-write-b.mp3" data-start="17.60" data-duration="2.4" data-track-index="8" data-volume="0.2" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- chalk: aaj ki activity -->
+      <audio data-hf-id="hf-mdov" id="chalk-36" class="clip" src="assets/sfx/chalk-write-b.mp3" data-start="123.10" data-duration="6.1" data-track-index="8" data-volume="0.2" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- chalk: prompt badalkar -->
+      <audio data-hf-id="hf-1mln" id="chalk-37" class="clip" src="assets/sfx/chalk-write-b.mp3" data-start="130.40" data-duration="4.7" data-track-index="8" data-volume="0.2" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- chalk: realistic cartoon -->
+      <audio data-hf-id="hf-ntsw" id="chalk-38" class="clip" src="assets/sfx/chalk-write-b.mp3" data-start="135.60" data-duration="3.9" data-track-index="8" data-volume="0.2" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- chalk: koi baat nahi -->
+      <audio data-hf-id="hf-fnx5" id="chalk-39" class="clip" src="assets/sfx/chalk-write-b.mp3" data-start="140.30" data-duration="3.6" data-track-index="8" data-volume="0.2" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- chalk: AI se poochh -->
+      <audio data-hf-id="hf-y4gl" id="chalk-40" class="clip" src="assets/sfx/chalk-write-b.mp3" data-start="144.50" data-duration="4.7" data-track-index="8" data-volume="0.2" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- chalk: submit -->
+      <audio data-hf-id="hf-7ml7" id="chalk-41" class="clip" src="assets/sfx/chalk-write-b.mp3" data-start="149.90" data-duration="4.9" data-track-index="8" data-volume="0.2" data-fade-in="0.08" data-fade-out="0.35" data-audio-group="sfx"></audio>
+      <!-- menu tap -->
+      <audio data-hf-id="hf-n5yl" id="tap-01" class="clip" src="assets/sfx/click-original.mp3" data-start="23.940" data-duration="0.35" data-track-index="6" data-volume="1" data-audio-group="sfx"></audio>
+      <!-- New chat tap -->
+      <audio data-hf-id="hf-09bd" id="tap-02" class="clip" src="assets/sfx/click-original.mp3" data-start="28.810" data-duration="0.35" data-track-index="6" data-volume="1" data-audio-group="sfx"></audio>
+      <!-- prompt box tap (new hand) -->
+      <audio data-hf-id="hf-wfo8" id="tap-03" class="clip" src="assets/sfx/click-original.mp3" data-start="30.750" data-duration="0.35" data-track-index="6" data-volume="1" data-audio-group="sfx"></audio>
+      <!-- tools tap -->
+      <audio data-hf-id="hf-p3oz" id="tap-04" class="clip" src="assets/sfx/click-original.mp3" data-start="40.720" data-duration="0.35" data-track-index="6" data-volume="1" data-audio-group="sfx"></audio>
+      <!-- Create image tap -->
+      <audio data-hf-id="hf-z6jk" id="tap-05" class="clip" src="assets/sfx/click-original.mp3" data-start="44.090" data-duration="0.35" data-track-index="6" data-volume="1" data-audio-group="sfx"></audio>
+      <!-- send tap -->
+      <audio data-hf-id="hf-ufc9" id="tap-06" class="clip" src="assets/sfx/click-original.mp3" data-start="65.020" data-duration="0.35" data-track-index="6" data-volume="1" data-audio-group="sfx"></audio>
+      <!-- prompt box tap (new hand) -->
+      <audio data-hf-id="hf-yhnn" id="tap-07" class="clip" src="assets/sfx/click-original.mp3" data-start="74.250" data-duration="0.35" data-track-index="6" data-volume="1" data-audio-group="sfx"></audio>
+      <!-- send tap -->
+      <audio data-hf-id="hf-n2h7" id="tap-08" class="clip" src="assets/sfx/click-original.mp3" data-start="82.670" data-duration="0.35" data-track-index="6" data-volume="1" data-audio-group="sfx"></audio>
+      <!-- prompt box tap (new hand) -->
+      <audio data-hf-id="hf-bus1" id="tap-09" class="clip" src="assets/sfx/click-original.mp3" data-start="100.500" data-duration="0.35" data-track-index="6" data-volume="1" data-audio-group="sfx"></audio>
+      <!-- send tap -->
+      <audio data-hf-id="hf-tjbv" id="tap-10" class="clip" src="assets/sfx/click-original.mp3" data-start="109.260" data-duration="0.35" data-track-index="6" data-volume="1" data-audio-group="sfx"></audio>
+      <audio data-hf-id="hf-5aep" id="chime" class="clip" src="assets/sfx/chime.mp3" data-start="153.00" data-duration="2.5" data-track-index="5" data-volume="0.3" data-audio-group="sfx"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      const tl = gsap.timeline({ paused: true });
+      // poster punch-ins live in compositions/phone2.html
+      [[21.60, 23.25, 0.68], [38.57, 39.97, 0.6], [56.59, 59.55, 0.58]].forEach(([a, b, o]) => {
+        tl.to("#bg-dim", { opacity: o, duration: 0.25, ease: "power1.out" }, a);
+        tl.to("#bg-dim", { opacity: 0, duration: 0.28, ease: "power1.in" }, b);
+      });
+      tl.set({}, {}, 155.53);
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
